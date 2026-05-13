@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    container_name: modbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    # Если удалённая БД доступна только по приватному hostname в локальной
+    # сети, может потребоваться добавить запись в /etc/hosts контейнера:
+    # extra_hosts:
+    #   - "db.internal:10.0.0.5"
